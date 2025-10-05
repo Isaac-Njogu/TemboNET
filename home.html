@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home/Tembo</title>    
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-style: normal;
+            font-family: Arial, sans-serif;
+            padding-top: 50px;
+            background-color: rgba(179, 175, 177, 0.089);
+        }
+
+        .tembo {
+            text-align: center;
+            color: blue;
+        }
+
+        .form1 {
+            border: none;
+            background-color: white;  
+            border-radius: 8px;  
+            margin: auto;
+            width: 100%; 
+            min-height: auto;
+            position: relative;
+            overflow: hidden;
+            max-width: 900px;
+        }
+        
+        .prepaid {
+            margin-left: 20px;
+            padding: 20px 0 0 0;
+            font-weight: bold;
+        }
+
+        .horizontal-line1 {
+            border-bottom: 1px solid rgba(8, 8, 8, 0.089);
+            padding-bottom: 20px;
+        }
+
+        .content-area {
+            top: 60px;
+            display: flex;
+            height: auto;
+            bottom: 0;
+            left: 20px;
+            right: 0;
+            padding-left: 0;
+            padding-right: 0;
+        }
+
+        .left-panel {
+            flex-grow: 1;
+            border-right: 1px solid rgba(8, 8, 8, 0.089);
+            padding: 0px 10px 10px 0px;
+            width: 50%;
+        }
+
+        .credit-netpoint-section {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            padding: 20px 0;
+            margin: 0 20px;
+            border-bottom: 1px solid rgba(8, 8, 8, 0.089);
+            padding-bottom: 30px;
+        }
+
+        .credit-box, .netpoint-box {
+            text-align: center;
+            flex: 1;
+        }
+
+        .credit-box {
+            border-right: 1px solid rgba(8, 8, 8, 0.089);
+            padding-right: 20px;
+        }
+
+        .netpoint-box {
+            padding-left: 20px;
+        }
+
+        .credit-label, .netpoint-label {
+            font-size: 14px;
+            color: rgb(80, 79, 79);
+            margin-bottom: 8px;
+        }
+
+        .credit-amount, .netpoint-amount {
+            font-size: 28px;
+            font-weight: bold;
+            color: red;
+        }
+
+        .refresh-icon {
+            display: inline-block;
+            cursor: pointer;
+            font-size: 24px;
+            color: rgb(80, 79, 79);
+            margin: 0 10px;
+        }
+
+        .second-horizontal-line {
+            display: none;
+        }
+
+        .right-panel {
+            flex-grow: 1;
+        }
+
+        .active-subscriptions {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 10px;
+        }
+
+        .form2 {
+            border: 1px solid rgba(8, 8, 8, 0.089);
+            background-color: white;  
+            border-radius: 8px;  
+            margin: auto;
+            width: 70%; 
+            min-height: 700px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .code {
+            width: 100%;
+            margin-top: 20px;
+            border-radius: 20px;
+            border: 1px solid rgba(8, 8, 8, 0.089);
+            height: 40px;
+            padding-left: 20px;
+            padding: 10px 80px 10px 10px;
+            box-sizing: border-box;
+        }
+
+        .input-container {
+            position: relative;
+        }
+
+        .connect {
+            position: absolute;
+            top: 50%;
+            right: 10px;
+            color: blue;
+            cursor: pointer;
+            padding: 5px;
+            user-select: none;
+        }
+
+        .connect:hover {
+            color: darkblue;
+        }
+
+        .Data-plans {
+            padding-left: 50px;
+            font-size: 20px;
+        }
+
+        .new {
+            border-radius: 50px;
+            color: white;
+            background-color: rgb(218, 17, 17);
+            font-weight: bold;
+            padding: 5px 10px;
+            font-size: 15px;
+            margin: 0 auto 20px auto;
+            margin-left: 10px;
+        }
+
+        .all, .hourly, .daily, .weekly, .monthly {
+            border-radius: 30px;
+            padding: 7px 16px;
+            cursor: pointer;
+            border: 1px solid rgba(8, 8, 8, 0.089);
+            background-color: white;
+        }
+
+        .all {
+            margin-left: 20px;
+        }
+
+        .packages {
+            margin-top: -20px;
+            display: flex;
+            flex-wrap: wrap;
+        }
+
+        .data-plan-list {
+            padding: 10px;
+        }
+
+        .plan-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px;
+            border: 1px solid rgba(8, 8, 8, 0.089);
+            border-radius: 10px;
+            margin-top: 30px;
+        }
+
+        .plan-details {
+            display: block;
+            padding-left: 20px;
+        }
+
+        .plan-title {
+            font-size: 16px;
+            font-weight: 700;
+            margin: 0;
+            padding: 0;
+        }
+
+        .plan-button {
+            padding: 5px 15px;
+            border: 1px solid blue;
+            border-radius: 4px;
+            background-color: white;
+            color: blue;
+            font-size: 12px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .use-button {
+            color: blue;
+            border-color: blue;
+            border-radius: 20px;
+            font-family: 500px;
+            margin-right: 20px;
+        }
+
+        .package-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding: 0 20px;
+        }
+
+        .rights {
+            text-align: center;
+            color: rgb(80, 79, 79);
+            padding: 20px;
+            font-size: 14px;
+            margin-top: 10px;
+        }
+
+        /* Mobile specific adjustments */
+        @media screen and (max-width: 768px) {
+            body {
+                padding-top: 20px;
+            }
+
+            .form1 {
+                border-radius: 0;
+                max-width: 100%;
+            }
+
+            .credit-netpoint-section {
+                padding: 15px 0;
+                margin: 0 10px;
+            }
+
+            .credit-box {
+                padding-right: 10px;
+            }
+
+            .netpoint-box {
+                padding-left: 10px;
+            }
+
+            .credit-amount, .netpoint-amount {
+                font-size: 24px;
+            }
+
+            .refresh-icon {
+                font-size: 20px;
+                margin: 0 5px;
+            }
+
+            .content-area {
+                flex-direction: column;
+                left: 0;
+            }
+
+            .left-panel {
+                width: 100%;
+                border-right: none;
+                border-bottom: 1px solid rgba(8, 8, 8, 0.089);
+                padding: 0px 20px 20px 20px;
+                order: 1;
+            }
+
+            .second-horizontal-line {
+                display: none;
+            }
+
+            .right-panel {
+                width: 100%;
+                order: 2;
+                padding: 0 10px;
+            }
+
+            .form2 {
+                width: 90%;
+                min-height: 400px;
+            }
+
+            .active-subscriptions {
+                margin-top: 20px;
+            }
+
+            .Data-plans {
+                padding-left: 20px;
+                font-size: 18px;
+            }
+
+            .packages {
+                margin-top: 10px;
+            }
+
+            .package-buttons {
+                padding: 0 10px;
+            }
+
+            .all {
+                margin-left: 10px;
+            }
+
+            .plan-details {
+                padding-left: 10px;
+            }
+
+            .plan-title {
+                font-size: 14px;
+            }
+
+            .use-button {
+                margin-right: 10px;
+                padding: 5px 12px;
+            }
+
+            .code {
+                padding: 10px 70px 10px 15px;
+            }
+
+            .connect {
+                right: 15px;
+            }
+        }
+
+        @media screen and (max-width: 480px) {
+            .prepaid {
+                margin-left: 15px;
+                font-size: 14px;
+            }
+
+            .Data-plans {
+                padding-left: 10px;
+                font-size: 16px;
+            }
+
+            .new {
+                font-size: 12px;
+                padding: 3px 8px;
+            }
+
+            .package-buttons {
+                padding: 0 5px;
+                gap: 5px;
+            }
+
+            .all, .hourly, .daily, .weekly, .monthly {
+                padding: 6px 12px;
+                font-size: 14px;
+            }
+
+            .all {
+                margin-left: 5px;
+            }
+
+            .plan-item {
+                padding: 8px;
+                margin-top: 20px;
+            }
+
+            .plan-details {
+                padding-left: 5px;
+            }
+
+            .plan-title {
+                font-size: 13px;
+            }
+
+            .plan-device-count {
+                font-size: 12px;
+            }
+
+            .form2 {
+                width: 95%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1 class="tembo">TemboNet</h1>   
+    <form action="" class="form1">  
+        <div class="prepaid">Prepaid - 0706222062</div>
+        <div class="horizontal-line1"></div>
+        
+        <div class="content-area">    
+            <div class="left-panel">  
+                <div class="credit-netpoint-section">
+                    <div class="credit-box">
+                        <div class="credit-label">Credit(Ksh)</div>
+                        <div class="credit-amount">0</div>
+                    </div>
+                    <span class="refresh-icon">↻</span>
+                    <div class="netpoint-box">
+                        <div class="netpoint-label">Net Points</div>
+                        <div class="netpoint-amount">0</div>
+                    </div>
+                </div>
+                <div class="second-horizontal-line"></div>
+                <p class="active-subscriptions"><b>Your Active Subscriptions</b></p>
+                <p><form action="" class="form2">Update this one</form></p>
+            </div>
+            <div class="right-panel">
+                <div class="input-container">
+                    <input type="number" class="code" placeholder="Enter Vocher code">
+                    <div class="connect">Connect</div>
+                </div>
+                <div><p class="Data-plans">Data Plans<button class="new">New!</button></p></div>   
+                <div class="packages">
+                    <div class="package-buttons">
+                        <button class="all">All</button>
+                        <button class="hourly">Hourly</button>
+                        <button class="daily">Daily</button>
+                        <button class="weekly">Weekly</button>
+                        <button class="monthly">Monthly</button>
+                    </div>
+                </div>
+                <div class="data-plan-list">
+                    <div class="plan-item">
+                        <div class="plan-details">
+                            <p class="plan-title">Daily FREE 20 Minutes UnlimiNET</p>
+                            <p class="plan-device-count">1 Device</p>
+                        </div>
+                        <button class="plan-button use-button">USE</button>
+                    </div>
+                    <div class="plan-item">
+                        <div class="plan-details">
+                            <p class="plan-title">sh5 = 30 UnlimiNET</p>
+                            <p class="plan-device-count">1 Device</p>
+                        </div>
+                        <button class="plan-button use-button">Buy</button>
+                    </div>
+                    <div class="plan-item">
+                        <div class="plan-details">
+                            <p class="plan-title">Sh9= 1Hour UnlimiNET</p>
+                            <p class="plan-device-count">1 Device</p>
+                        </div>
+                        <button class="plan-button use-button">Buy</button>
+                    </div>
+                    <div class="plan-item">
+                        <div class="plan-details">
+                            <p class="plan-title">Sh13= 2Hours UnlimiNET</p>
+                            <p class="plan-device-count">1 Device</p>
+                        </div>
+                        <button class="plan-button use-button">Buy</button>
+                    </div>
+                    <div class="plan-item">
+                        <div class="plan-details">
+                            <p class="plan-title">Sh9= 1Hour UnlimiNET</p>
+                            <p class="plan-device-count">1 Device</p>
+                        </div>
+                        <button class="plan-button use-button">Buy</button>
+                    </div>
+                    <div class="plan-item">
+                        <div class="plan-details">
+                            <p class="plan-title">Sh19= 1GB + 500MB bonus valid for 12Hours</p>
+                            <p class="plan-device-count">1 Device</p>
+                        </div>
+                        <button class="plan-button use-button">Buy</button>
+                    </div>
+                    <div class="plan-item">
+                        <div class="plan-details">
+                            <p class="plan-title">Sh20= 4Hours UnlimiNET</p>
+                            <p class="plan-device-count">1 Device</p>
+                        </div>
+                        <button class="plan-button use-button">Buy</button>
+                    </div>
+                    <div class="plan-item">
+                        <div class="plan-details">
+                            <p class="plan-title">Sh29= 1GB + 500MB bonus valid 24Hours</p>
+                            <p class="plan-device-count">1 Device</p>
+                        </div>
+                        <button class="plan-button use-button">Buy</button>
+                    </div>
+                    <div class="plan-item">
+                        <div class="plan-details">
+                            <p class="plan-title">Sh30= 10Hours UnlimiNET</p>
+                            <p class="plan-device-count">1 Device</p>
+                        </div>
+                        <button class="plan-button use-button">Buy</button>
+                    </div>
+                    <div class="plan-item">
+                        <div class="plan-details">
+                            <p class="plan-title">Sh39= 2GB + 1GB bonus valid for 24Hours</p>
+                            <p class="plan-device-count">1 Device</p>
+                        </div>
+                        <button class="plan-button use-button">Buy</button>
+                    </div>
+                    <div class="plan-item">
+                        <div class="plan-details">
+                            <p class="plan-title">Sh40= UnlimiNET till midnight</p>
+                            <p class="plan-device-count">1 Device</p>
+                        </div>
+                        <button class="plan-button use-button">Buy</button>
+                    </div>
+                    <div class="plan-item">
+                        <div class="plan-details">
+                            <p class="plan-title">Sh49= 10Hours UnlimiNET</p>
+                            <p class="plan-device-count">2 Devices</p>
+                        </div>
+                        <button class="plan-button use-button">Buy</button>
+                    </div>
+                    <div class="plan-item">
+                        <div class="plan-details">
+                            <p class="plan-title">Sh50= 24Hours UnlimiNET</p>
+                            <p class="plan-device-count">1 Device</p>
+                        </div>
+                        <button class="plan-button use-button">Buy</button>
+                    </div>
+                    <div class="plan-item">
+                        <div class="plan-details">
+                            <p class="plan-title">Sh59= 4GB + 500MB bonus valid for 48Hours</p>
+                            <p class="plan-device-count">1 Device</p>
+                        </div>
+                        <button class="plan-button use-button">Buy</button>
+                    </div>
+                    <div class="plan-item">
+                        <div class="plan-details">
+                            <p class="plan-title">Sh69= 5GB + 500MB bonus valid for 72Hours</p>
+                            <p class="plan-device-count">1 Device</p>
+                        </div>
+                        <button class="plan-button use-button">Buy</button>
+                    </div>
+                    <div class="plan-item">
+                        <div class="plan-details">
+                            <p class="plan-title">Sh79= 24Hours UnlimiNET</p>
+                            <p class="plan-device-count">2 Devices</p>
+                        </div>
+                        <button class="plan-button use-button">Buy</button>
+                    </div>
+                    <div class="plan-item">
+                        <div class="plan-details">
+                            <p class="plan-title">Sh99= 24Hours UnlimiNET</p>
+                            <p class="plan-device-count">3 Devices</p>
+                        </div>
+                        <button class="plan-button use-button">Buy</button>
+                    </div>
+                    <div class="plan-item">
+                        <div class="plan-details">
+                            <p class="plan-title">Sh125= 3Days UnlimiNET</p>
+                            <p class="plan-device-count">1 Device</p>
+                        </div>
+                        <button class="plan-button use-button">Buy</button>
+                    </div>
+                    <div class="plan-item">
+                        <div class="plan-details">
+                            <p class="plan-title">Sh225= 7Days UnlimiNET</p>
+                            <p class="plan-device-count">1 Device</p>
+                        </div>
+                        <button class="plan-button use-button">Buy</button>
+                    </div>
+                    <div class="plan-item">
+                        <div class="plan-details">
+                            <p class="plan-title">Sh249= 72Hours UnlimiNET</p>
+                            <p class="plan-device-count">3 Device</p>
+                        </div>
+                        <button class="plan-button use-button">Buy</button>
+                    </div>
+                    <div class="plan-item">
+                        <div class="plan-details">
+                            <p class="plan-title">Sh800= 30Days UnlimiNET</p>
+                            <p class="plan-device-count">1 Device</p>
+                        </div>
+                        <button class="plan-button use-button">Buy</button>
+                    </div>
+                    <div class="plan-item">
+                        <div class="plan-details">
+                            <p class="plan-title">Sh1299= 30Days UnlimiNET</p>
+                            <p class="plan-device-count">2 Devices</p>
+                        </div>
+                        <button class="plan-button use-button">Buy</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <p class="rights">@2025 Tembonet. All rights reserved.</p>
+    </form>
+</body>
+</html>
